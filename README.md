@@ -1,8 +1,8 @@
-# Pinigų iššūkiai
+# Pinigų daugintuvas
 
-Pusmečio planuoklis vaikams: šeši mėnesiai, maži projektai ir taupymo tikslas ant kalno viršūnės.
+Vaikų projektų ir taupymo žaidimas: šeši mėnesiai, maži projektai ir tikslas ant kalno viršūnės.
 
-- [Išbandyti internete](https://monartdizainas-dot.github.io/pinigu-issukiai/)
-- [Atsisiųsti į kompiuterį](https://monartdizainas-dot.github.io/pinigu-issukiai/pinigu-issukiai.zip)
+- [Išbandyti internete](https://monartdizainas-dot.github.io/pinigu-daugintuvas/)
+- [Atsisiųsti į kompiuterį](https://monartdizainas-dot.github.io/pinigu-daugintuvas/pinigu-daugintuvas.zip)
 
 Įrašai lieka tik naudotojo naršyklėje.
