@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kristupo pinigų iššūkiai</title>
 <meta property="og:title" content="Pinigų iššūkiai vaikams">
-<meta property="og:description" content="Šeši mėnesiai, šeši maži projektai ir taupymo tikslas ant kalno viršūnės.">
+<meta property="og:description" content="Šeši mėnesiai, maži projektai ir taupymo tikslas ant kalno viršūnės.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://monartdizainas-dot.github.io/pinigu-issukiai/virselis.png">
 <meta name="description" content="Pusmečio pinigų iššūkių planuoklis vaikui: šeši mėnesiai kaip stotelės kelyje į kalno viršūnę, kur laukia taupymo tikslas. Kiekvienam mėnesiui įrašomas biudžetas, išlaidos ir pardavimai, o pelnas skaičiuojamas žingsnis po žingsnio. Atsidaro su pavyzdiniais skaičiais, galima pradėti savo. Geltonas ir indigo dizainas su kalno piešiniu.">
@@ -51,7 +51,7 @@ button:disabled{opacity:.45;cursor:default}
 <header class="band hero"><div class="in">
 <div class="txt">
 <h1 id="h1">Pinigų iššūkiai</h1>
-<p><span id="hi"></span>Laukia šeši mėnesiai ir šeši maži projektai. Kiekvieną mėnesį sugalvok, kaip iš savo biudžeto uždirbti daugiau, ir palypėk iki viršūnės.</p>
+<p><span id="hi"></span>Laukia šeši mėnesiai. Kiekvieną mėnesį sugalvok vieną ar kelis projektus, kaip iš savo biudžeto uždirbti daugiau, ir palypėk iki viršūnės.</p>
 <div class="wal" id="wal"><span>Mano piniginė: uždirbtas pelnas</span><b id="n-profit">0,00 €</b><span id="n-how"></span>
 <div class="goal" role="img" id="g-img"><i id="g-bar" style="width:0"></i></div><span id="g-line"></span></div>
 <div id="demo" style="margin-top:14px"><p style="margin-bottom:8px">Skaičiai pavyzdiniai. Keisk juos ir bandyk, arba pradėk nuo nulio su savo vardu.</p><div class="row"><a class="dl" href="pinigu-issukiai.zip" download>Atsisiųsti į kompiuterį</a><button id="fresh">Išbandyti su savo vardu</button></div></div><p class="note" id="saved-msg" role="status"></p>
@@ -73,6 +73,7 @@ button:disabled{opacity:.45;cursor:default}
 .top{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline}
 .stat{font-size:14px;color:var(--soft)}
 .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.ideas button{border-color:var(--line);font-weight:600;text-align:left;border-radius:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding-bottom:14px;border-bottom:3px solid var(--ink)}.tabs button{border-radius:12px;text-align:left;overflow-wrap:anywhere}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tabs .new{border-style:dashed}
 .g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}.g .w{grid-column:1/-1}
 .two{display:grid;gap:36px 48px;margin-top:34px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
 .li{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 96px 44px;margin-bottom:8px}.li.s{grid-template-columns:minmax(0,1fr) 62px 84px 44px}
@@ -83,11 +84,13 @@ button:disabled{opacity:.45;cursor:default}
 <section class="band" id="plan">
 <div class="top"><h2 id="m-title"></h2><span class="stat" id="stat" role="status"></span></div>
 <p id="m-brief"></p>
+<label style="max-width:260px">Viso mėnesio biudžetas, €<input id="f-budget" inputmode="decimal" placeholder="10"></label>
+<h3 style="margin-top:26px">Mėnesio projektai</h3>
+<p>Gali turėti kelis: plauti mašinas, kepti sausainius ir dar ką nors. Paspausk idėją arba pridėk savo.</p>
 <div class="ideas" id="ideas"></div>
-<h3>Planas</h3>
+<div class="tabs" id="tabs" role="group" aria-label="Projektai"></div>
 <div class="g">
-<label class="w">Mano projektas<input id="f-name" maxlength="80" placeholder="Ką darysiu ar parduosiu?"></label>
-<label>Biudžetas, €<input id="f-budget" inputmode="decimal" placeholder="6"></label>
+<label class="w">Projekto pavadinimas<input id="f-name" maxlength="80" placeholder="Ką darysiu ar parduosiu?"></label>
 <label>Kiek planuoju išleisti, €<input id="f-pcost" inputmode="decimal" placeholder="4"></label>
 <label>Kiek vienetų parduosiu<input id="f-pqty" inputmode="numeric" placeholder="10"></label>
 <label>Vieneto kaina, €<input id="f-pprice" inputmode="decimal" placeholder="0,80"></label>
@@ -98,7 +101,7 @@ button:disabled{opacity:.45;cursor:default}
 <div><h3>Pardavimai</h3><p>Ką pardavei, kiek vienetų ir po kiek.</p><div id="sales"></div><button id="add-s">Pridėti pardavimą</button></div>
 </div>
 <div class="row" style="margin-top:26px"><button class="main sv">Išsaugoti</button><span class="svm" role="status"></span></div>
-<div class="row" style="margin-top:14px"><button id="sample">Įkelti pavyzdį</button><button id="clear">Išvalyti mėnesį</button><button id="undo" hidden>Atšaukti</button></div>
+<div class="row" style="margin-top:14px"><button id="sample">Įkelti pavyzdį</button><button id="del-p">Ištrinti projektą</button><button id="clear">Išvalyti mėnesį</button><button id="undo" hidden>Atšaukti</button></div>
 </section>
 
 <style>
@@ -107,12 +110,13 @@ button:disabled{opacity:.45;cursor:default}
 .st{display:grid;gap:4px 24px;padding:16px 0;border-top:2px solid #5a52b0;align-items:center}
 @media(min-width:700px){.st{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .st p{margin:0;font-size:15px;color:#d5d1ff}.ex{font:700 clamp(20px,3vw,26px)/1.3 "Baloo 2",sans-serif;overflow-wrap:anywhere}.ex b{color:#ffcf33}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 0}.cm i{grid-column:1/-1;height:14px;border-radius:7px;background:#ffcf33;min-width:4px}.cm i.neg{background:#ff7d5e}#cmp h3{margin-top:26px}
 .try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 16px "Nunito Sans",sans-serif;margin-top:4px}.try input{width:120px}
 </style>
 <section class="band calc">
 <div class="top"><h2>Kaip skaičiuojamas pelnas</h2><button id="own" aria-pressed="false">Pirma skaičiuosiu be pagalbos</button></div>
 <p id="calc-intro"></p>
-<div id="steps"></div>
+<div id="steps"></div><div id="cmp"></div>
 </section>
 
 <style>
@@ -185,16 +189,18 @@ const M=[
 ['Gegužė','gegužę','Geg','Išbandyk paslaugą: parduok savo laiką ir pagalbą.',['Pagalba darže ar kieme','Šunų vedžiojimas pažįstamiems','Knygų mainų ir pardavimo diena'],'Teikiant paslaugas išlaidos mažos, tačiau tavo laikas irgi vertingas. Užsirašyk, kiek valandų dirbai.'],
 ['Birželis','birželį','Bir','Finalas! Paimk geriausią pusmečio idėją ir padaryk ją dar geriau.',['Naminis limonadas','Ledai ant pagaliuko','Geriausias mano projektas dar kartą'],'Peržiūrėk ankstesnių mėnesių užrašus. Pakartok tai, kas davė daugiausia pelno.']];
 const POS=[[9,88.8],[27,80.5],[46,81.5],[62,68],[75,54.5],[88,35.5]];
-const blank=()=>({t:0,name:'',budget:'',pcost:'',pqty:'',pprice:'',costs:[{n:'',a:''}],sales:[{n:'',q:'',p:''}],spend:'',save:'',good:'',next:'',tries:{},done:false});
-const F=['name','budget','pcost','pqty','pprice','spend','save','good','next'],KEY='issukiai-bandomasis';
+const proj=()=>({name:'',pcost:'',pqty:'',pprice:'',costs:[{n:'',a:''}],sales:[{n:'',q:'',p:''}]});
+const blank=()=>({t:0,budget:'',pr:[proj()],p:0,spend:'',save:'',good:'',next:'',tries:{},done:false});
+const F=['budget','spend','save','good','next'],PF=['name','pcost','pqty','pprice'],KEY='issukiai-bandomasis';
 let S={m:M.map(blank),goal:{t:0,name:'',sum:''},who:{name:'',gen:'',voc:''}},cur=0,own=false,undo=null,db=null,ready=false,pend=false,mode='local';
 const num=s=>{const v=parseFloat(String(s).replace(/\s|€/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:0},ct=s=>Math.round(num(s)*100),qty=s=>Math.floor(num(s));
 const nf=c=>(c<0?'−':'')+(Math.abs(c)/100).toFixed(2).replace('.',','),eu=c=>nf(c)+' €',inp=c=>nf(c);
-const calc=m=>{const cs=m.costs.map(x=>ct(x.a)).filter(Boolean),ss=m.sales.map(x=>[qty(x.q),ct(x.p)]).filter(x=>x[0]&&x[1]);const cost=cs.reduce((a,b)=>a+b,0),inc=ss.reduce((a,b)=>a+b[0]*b[1],0);return{cs,ss,cost,inc,profit:inc-cost,left:ct(m.budget)-cost+inc,per:cost?Math.round((inc-cost)/cost*100):null,any:cs.length+ss.length>0}};
+const calcP=m=>{const cs=m.costs.map(x=>ct(x.a)).filter(Boolean),ss=m.sales.map(x=>[qty(x.q),ct(x.p)]).filter(x=>x[0]&&x[1]);const cost=cs.reduce((a,b)=>a+b,0),inc=ss.reduce((a,b)=>a+b[0]*b[1],0);return{cs,ss,cost,inc,profit:inc-cost,left:ct(m.budget)-cost+inc,per:cost?Math.round((inc-cost)/cost*100):null,any:cs.length+ss.length>0}};
+const calc=x=>calcP({budget:x.budget,costs:x.pr.flatMap(p=>p.costs),sales:x.pr.flatMap(p=>p.sales)});
 const signed=s=>{const t=String(s??'').trim().replace('−','-').replace(/\s|€/g,'').replace(',','.');return t&&isFinite(t)?Math.round(+t*100):null};
 const solved=(m,k,v)=>signed(m.tries[k])===v;
 const seen=(m,c)=>!own||solved(m,'profit',c.profit);
-const m=()=>S.m[cur];
+const m=()=>S.m[cur],pj=()=>m().pr[m().p],pname=(p,i)=>p.name.trim()||'Projektas '+(i+1),used=p=>!!p.name.trim()||!!p.pcost||!!p.pqty||!!p.pprice||calcP({...p,budget:''}).any;
 
 /* saugojimas */
 let saved=true;const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch{saved=false}};
@@ -203,39 +209,44 @@ const dirty=new Set();let busy=false,timer;
 const touch=(i=cur)=>{const o=i==='goal'?S.goal:S.m[i];o.t=Math.max(Date.now(),o.t+1);local();dirty.add(i);if(mode==='db'){stat('Saugoma…');clearTimeout(timer);timer=setTimeout(flush,700)}else stat(saved?'Juodraštis saugomas šiame įrenginyje':'Naršyklė neleidžia išsaugoti. Atsisiųsk atsarginę kopiją.')};
 const ref=i=>db.doc(i==='goal'?'plan/goal':'plan/m'+(i+1));
 const flush=async()=>{if(!db||!ready||busy)return;busy=true;let ok=true;while(dirty.size&&ok){const i=[...dirty][0];dirty.delete(i);try{await ref(i).set(JSON.parse(JSON.stringify(i==='goal'?S.goal:S.m[i])))}catch{dirty.add(i);ok=false}}busy=false;stat(ok?'Išsaugota':'Nepavyko išsaugoti internete. Duomenys liko šiame įrenginyje.')};
-const clean=d=>{const b=blank();for(const f of F)b[f]=String(d[f]??'');b.t=+d.t||0;b.done=!!d.done;if(d.rec)b.rec={sig:String(d.rec.sig),cost:+d.rec.cost||0,inc:+d.rec.inc||0,profit:+d.rec.profit||0,goal:+d.rec.goal||0,bud:+d.rec.bud||0,any:d.rec.any!==false};if(Array.isArray(d.costs))b.costs=d.costs.map(x=>({n:String(x?.n??''),a:String(x?.a??'')}));if(Array.isArray(d.sales))b.sales=d.sales.map(x=>({n:String(x?.n??''),q:String(x?.q??''),p:String(x?.p??'')}));for(const k in d.tries||{})b.tries[k]=String(d.tries[k]);if(b.rec&&d.rec.bud===undefined){if(b.rec.sig===JSON.stringify([b.costs,b.sales,b.spend,b.save]))record(b);else b.rec.bud=ct(b.budget)}return b};
+const cleanP=d=>{const b=proj();for(const f of PF)b[f]=String(d?.[f]??'');if(Array.isArray(d?.costs)&&d.costs.length)b.costs=d.costs.map(x=>({n:String(x?.n??''),a:String(x?.a??'')}));if(Array.isArray(d?.sales)&&d.sales.length)b.sales=d.sales.map(x=>({n:String(x?.n??''),q:String(x?.q??''),p:String(x?.p??'')}));return b};
+const clean=d=>{const b=blank();for(const f of F)b[f]=String(d[f]??'');b.t=+d.t||0;b.done=!!d.done;const old=!Array.isArray(d.pr);b.pr=old?[cleanP(d)]:d.pr.length?d.pr.map(cleanP):[proj()];b.p=Math.min(b.pr.length-1,Math.max(0,d.p|0));for(const k in d.tries||{})b.tries[k]=String(d.tries[k]);
+ const r=d.rec;if(r){b.rec={sig:String(r.sig),cost:+r.cost||0,inc:+r.inc||0,profit:+r.profit||0,goal:+r.goal||0,bud:r.bud===undefined?ct(b.budget):+r.bud||0,any:r.any!==false};if(old){const q=b.pr[0],a=[q.costs,q.sales,b.spend,b.save];if(b.rec.sig===JSON.stringify(a)||b.rec.sig===JSON.stringify([...a,b.budget]))record(b)}}return b};
 const cleanG=d=>({t:+d.t||0,name:String(d.name??''),sum:String(d.sum??''),icon:String(d.icon??''),img:/^data:image\/jpeg;base64,/.test(d.img)?d.img:''});
 const cleanW=w=>({name:String(w?.name??''),gen:String(w?.gen??''),voc:String(w?.voc??'')});const merge=o=>{if(!o)return;if(o.who)S.who=cleanW(o.who);(o.m||[]).slice(0,6).forEach((d,i)=>{if(d&&(+d.t||0)>S.m[i].t)S.m[i]=clean(d)});if(o.goal&&(+o.goal.t||0)>S.goal.t)S.goal=cleanG(o.goal)};
 const typing=()=>/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing()){pend=false;render()}},50));
 
 /* rodymas */
-const rows=()=>{const x=m();
+const rows=()=>{const x=pj();
  $('costs').innerHTML='<div class="li hd"><span>Ką pirkau</span><span>Kaina, €</span></div>'+x.costs.map((r,i)=>`<div class="li"><input id="c-n-${i}" data-l="costs" data-i="${i}" data-k="n" maxlength="60" aria-label="Ką pirkau" value="${esc(r.n)}"><input id="c-a-${i}" data-l="costs" data-i="${i}" data-k="a" inputmode="decimal" aria-label="Kaina eurais" value="${esc(r.a)}"><button data-del="costs" data-i="${i}" aria-label="Ištrinti eilutę">×</button></div>`).join('');
  $('sales').innerHTML='<div class="li s hd"><span>Ką pardaviau</span><span>Vnt.</span><span>Po, €</span></div>'+x.sales.map((r,i)=>`<div class="li s"><input id="s-n-${i}" data-l="sales" data-i="${i}" data-k="n" maxlength="60" aria-label="Ką pardaviau" value="${esc(r.n)}"><input id="s-q-${i}" data-l="sales" data-i="${i}" data-k="q" inputmode="numeric" aria-label="Kiek vienetų" value="${esc(r.q)}"><input id="s-p-${i}" data-l="sales" data-i="${i}" data-k="p" inputmode="decimal" aria-label="Vieneto kaina eurais" value="${esc(r.p)}"><button data-del="sales" data-i="${i}" aria-label="Ištrinti eilutę">×</button></div>`).join('')};
 const steps=()=>{const x=m(),c=calc(x);$('own').setAttribute('aria-pressed',own);
  $('calc-intro').textContent=!c.any?'Įrašyk bent vieną išlaidą arba pardavimą ir čia pamatysi visą skaičiavimą su savo skaičiais.':own?'Suskaičiuok ant popieriaus, įrašyk atsakymą ir pasitikrink.':'Tavo skaičiai, žingsnis po žingsnio. Paspausk mygtuką, jei nori pirma pabandyti be pagalbos.';
- if(!c.any){$('steps').innerHTML='';return}
+ if(!c.any){$('steps').innerHTML=$('cmp').innerHTML='';return}
+ const P=x.pr.map((p,i)=>[pname(p,i),calcP({...p,budget:''})]).filter(a=>a[1].any),mx=Math.max(1,...P.map(a=>Math.abs(a[1].profit)));
+ $('cmp').innerHTML=P.length>1&&seen(x,c)?'<h3>Kuris projektas uždirbo daugiausia?</h3>'+P.sort((a,b)=>b[1].profit-a[1].profit).map(([n,k])=>`<div class="cm"><span>${esc(n)}</span><b>${nf(k.inc)} − ${nf(k.cost)} = ${eu(k.profit)}</b><i class="${k.profit<0?'neg':''}" style="width:${Math.abs(k.profit)/mx*100}%"></i></div>`).join(''):'';
  const k=(id,v)=>!own||solved(x,id,v),ci=k('cost',c.cost)?nf(c.cost):'išlaidos',ii=k('inc',c.inc)?nf(c.inc):'pajamos',pp=k('profit',c.profit)?nf(c.profit):'pelnas';
- const L=[['cost','1. Išlaidos','Sudėk viską, ką išleidai.',c.cs.map(nf).join(' + ')||'0,00',c.cost],
- ['inc','2. Pajamos','Kiekvieną kiekį padaugink iš kainos, tada sudėk.',c.ss.map(s=>s[0]+' × '+nf(s[1])).join(' + ')||'0,00',c.inc],
+ const L=[['cost','1. Išlaidos',x.pr.length>1?'Sudėk visų mėnesio projektų išlaidas.':'Sudėk viską, ką išleidai.',c.cs.map(nf).join(' + ')||'0,00',c.cost],
+ ['inc','2. Pajamos',x.pr.length>1?'Visuose projektuose kiekį padaugink iš kainos, tada sudėk.':'Kiekvieną kiekį padaugink iš kainos, tada sudėk.',c.ss.map(s=>s[0]+' × '+nf(s[1])).join(' + ')||'0,00',c.inc],
  ['profit',!own&&c.profit<0?'3. Nuostolis':'3. Pelnas','Iš pajamų atimk išlaidas. Jei gausi minusą, tai nuostolis.',ii+' − '+ci,c.profit],
  ['left','4. Pinigai dėžutėje','Biudžetas minus išlaidos plius pajamos. Tiek turi būti iš tikrųjų, perskaičiuok!',nf(ct(x.budget))+' − '+ci+' + '+ii,c.left]];
  if(c.per!==null)L.push(['per','5. Ką uždirbo kiekvienas euras','Pelną padalink iš išlaidų ir suapvalink iki centų. Taip gali palyginti mažą ir didelį projektą.',pp+' ÷ '+ci,c.per]);
  $('steps').innerHTML=L.map(([id,h,p,e,v])=>{const ok=solved(x,id,v);return `<div class="st"><div><h3>${h}</h3><p>${p}</p></div><div class="ex">${e} = ${!own||ok?`<b>${eu(v)}</b>${own?(S.who.voc?` Teisingai, ${esc(S.who.voc)}!`:' Teisingai!'):''}`:`?<div class="try"><input id="t-${id}" data-v="${v}" inputmode="text" autocomplete="off" aria-label="${h}: mano atsakymas" value="${esc(x.tries[id]||'')}"><button data-chk="${id}">Tikrinti</button><span id="r-${id}" role="status"></span></div>`}</div></div>`}).join('')};
-const plan=()=>{const x=m(),b=ct(x.budget),c=ct(x.pcost),q=qty(x.pqty),p=ct(x.pprice);let t='';
+const plan=()=>{const x=pj(),b=ct(m().budget),all=m().pr.reduce((a,p)=>a+ct(p.pcost),0),c=ct(x.pcost),q=qty(x.pqty),p=ct(x.pprice);let t='';
  if(q&&p){t=`Planuojamas pelnas: ${q} × ${nf(p)} − ${nf(c)} = ${eu(q*p-c)}.`;if(c)t+=` Kad atgautum išlaidas, parduok bent ${Math.ceil(c/p)} vnt. (${nf(c)} ÷ ${nf(p)}).`}
- if(b&&c>b)t+=` Planuoji išleisti ${eu(c-b)} daugiau, nei turi biudžete.`;
+ if(b&&all>b)t+=` ${m().pr.length>1?'Visiems projektams kartu planuoji':'Planuoji'} išleisti ${eu(all-b)} daugiau, nei turi biudžete.`;else if(b&&all&&m().pr.length>1)t+=` Visų projektų planas: ${eu(all)} iš ${eu(b)} biudžeto.`;
  $('plan-out').textContent=t||'Įrašyk išlaidas, kiekį ir kainą, ir pamatysi, ar projektas apsimoka.'};
-const tips=()=>{const x=m(),c=calc(x),b=ct(x.budget),q=qty(x.pqty),p=ct(x.pprice),pc=ct(x.pcost),T=[];
- if(!x.name)T.push('Pradėk nuo idėjos: išsirink vieną iš pasiūlytų arba sugalvok savo.');
+const tips=()=>{const x=m(),j=pj(),c=calc(x),b=ct(x.budget),q=qty(j.pqty),p=ct(j.pprice),pc=ct(j.pcost),all=x.pr.reduce((a,y)=>a+ct(y.pcost),0),pls=x.pr.filter(y=>qty(y.pqty)&&ct(y.pprice)),T=[];
+ if(!j.name)T.push('Pradėk nuo idėjos: išsirink vieną iš pasiūlytų arba sugalvok savo.');
  if(!b)T.push('Su tėvais sutarkite mėnesio biudžetą. Pirmam kartui užtenka 5–10 €.');
- if(b&&pc&&pc<=b&&pc>b*.8)T.push('Planuoji išleisti beveik visą biudžetą. Pasilik penktadalį netikėtumams.');
+ if(b&&all&&all<=b&&all>b*.8)T.push('Planuoji išleisti beveik visą biudžetą. Pasilik penktadalį netikėtumams.');
  if(q&&p&&pc&&q*p<=pc)T.push('Pagal planą pelno nebus. Pabandyk pakelti kainą, sumažinti išlaidas arba parduoti daugiau.');
  if(q&&p&&pc&&q*p>pc&&Math.ceil(pc/p)>q*.7)T.push('Atgauti išlaidas pavyks tik pardavus beveik viską. Ar yra kaip pigiau pasigaminti?');
  if(b&&c.cost>b)T.push('Išleidai daugiau nei biudžetas. Sustok ir prieš kitą pirkinį pasitark su tėvais.');
  if(c.cost&&!c.inc)T.push('Išlaidos jau yra, dabar metas pardavimams. Surašyk penkis žmones, kuriems galėtum pasiūlyti pirmiausia.');
- if(c.any&&c.inc&&seen(x,c)){if(c.profit<0)T.push('Kol kas nuostolis. Pažiūrėk, kuri išlaida didžiausia, ir pagalvok, ar kitą kartą galėtum jos išvengti.');else if(c.profit===0)T.push('Atgavai viską, ką išleidai. Dar vienas pardavimas jau būtų pelnas!');else{T.push('Pelnas yra! Užsirašyk, kas pirkėjams patiko labiausiai.');const pl=q*p-pc;if(q&&p)T.push(`Planavai ${eu(pl)} pelno, gavai ${eu(c.profit)}. Pagalvok, kas lėmė skirtumą.`)}}
+ if(c.any&&c.inc&&seen(x,c)){if(c.profit<0)T.push('Kol kas nuostolis. Pažiūrėk, kuri išlaida didžiausia, ir pagalvok, ar kitą kartą galėtum jos išvengti.');else if(c.profit===0)T.push('Atgavai viską, ką išleidai. Dar vienas pardavimas jau būtų pelnas!');else{T.push('Pelnas yra! Užsirašyk, kas pirkėjams patiko labiausiai.');const pl=pls.reduce((a,y)=>a+qty(y.pqty)*ct(y.pprice)-ct(y.pcost),0);if(pls.length&&pls.length===x.pr.filter(used).length)T.push(`Planavai ${eu(pl)} pelno, gavai ${eu(c.profit)}. Pagalvok, kas lėmė skirtumą.`)}}
+ if(x.pr.filter(used).length>2)T.push('Turi jau kelis projektus. Pasižiūrėk, ar visiems užteks laiko, ir pradėk nuo pelningiausio.');
  T.push(M[cur][5]);$('tips').innerHTML=T.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')};
 const split=()=>{const x=m(),c=calc(x),show=c.profit>0&&seen(x,c);$('split').hidden=!show;
  const sp=ct(x.spend),sv=ct(x.save),r=c.profit-sp-sv;
@@ -243,7 +254,7 @@ const split=()=>{const x=m(),c=calc(x),show=c.profit>0&&seen(x,c);$('split').hid
  const nb=ct(x.budget)+r,n=M[cur+1];$('carry').hidden=!n||r<0;if(n)$('carry').textContent=`Perkelti ${eu(nb)} į ${n[1]}`;$('carry').dataset.v=nb;
  const over=show&&r<0,can=c.any&&seen(x,c)&&!over;$('finish').textContent=x.done?'Grąžinti taisymui':'Užbaigti mėnesį';$('finish').disabled=!x.done&&!can;
  $('fin-msg').textContent=x.done?(S.who.voc?`Šaunu, ${S.who.voc}! `:'')+'Mėnuo įveiktas! Rezultatas įskaičiuotas į pusmečio pažangą.':!c.any?'Mėnesį užbaigsi, kai įrašysi išlaidas arba pardavimus.':!seen(x,c)?'Pirma suskaičiuok pelną 3 žingsnyje.':over?'Pirma pataisyk pelno padalijimą.':''};
-const sig=x=>JSON.stringify([x.costs,x.sales,x.spend,x.save,x.budget]);
+const sig=x=>JSON.stringify([x.pr.map(p=>[p.costs,p.sales]),x.spend,x.save,x.budget]);
 const short=c=>c%100?eu(c):eu(c).replace(',00','');
 const toGoal=(x,p)=>p<=0?0:x.spend.trim()||x.save.trim()?Math.min(p,ct(x.save)):p;
 const record=x=>{const c=calc(x);x.rec={sig:sig(x),cost:c.cost,inc:c.inc,profit:c.profit,goal:toGoal(x,c.profit),bud:ct(x.budget),any:c.any}};
@@ -269,27 +280,30 @@ const decl=n=>{for(const[e,g,v]of END)if(n.length>e.length&&n.toLowerCase().ends
 const who=()=>{const w=S.who,t=w.gen?w.gen+' pinigų iššūkiai':'Pinigų iššūkiai';$('h1').textContent=document.title=t;$('hi').textContent=w.voc?`Labas, ${w.voc}! `:'';$('tips-h').textContent=w.voc?`${w.voc}, štai patarimai šiam mėnesiui`:'Patarimai šiam mėnesiui';$('rename').textContent=w.name?'Pakeisti vardą':'Įrašyti vardą'};
 const pv=()=>{const g=$('w-gen').value.trim(),v=$('w-voc').value.trim();$('w-pv').textContent=$('w-name').value.trim()?`${g} pinigų iššūkiai. Labas, ${v}!`:''};
 const ask=()=>{$('w-name').value=S.who.name;$('w-gen').value=S.who.gen;$('w-voc').value=S.who.voc;pv();$('who').showModal();$('w-name').focus()};
-const upd=()=>{who();plan();steps();tips();split();prog()};
-const render=()=>{const x=m(),a=M[cur];$('m-title').textContent=a[0]+' 2027';$('m-brief').textContent=a[3];$('ideas').innerHTML=a[4].map(t=>`<button data-idea="${esc(t)}">${esc(t)}</button>`).join('');F.forEach(f=>$('f-'+f).value=x[f]);
- const c=calc(x);$('sample').hidden=c.any||!!x.name||!!x.budget;$('undo').hidden=!undo;rows();upd()};
+const tabs=()=>{const x=m(),sh=seen(x,calc(x));$('tabs').innerHTML=x.pr.map((p,i)=>{const k=calcP({...p,budget:''});return`<button data-p="${i}" aria-pressed="${i===x.p}">${esc(pname(p,i))}${k.any&&sh?` · ${k.profit>0?'+':''}${short(k.profit)}`:''}</button>`}).join('')+'<button class="new" data-new>+ Pridėti projektą</button>'};
+const upd=()=>{who();tabs();plan();tabs();steps();tips();split();prog()};
+const render=()=>{const x=m(),a=M[cur];$('m-title').textContent=a[0]+' 2027';$('m-brief').textContent=a[3];$('ideas').innerHTML=a[4].map(t=>`<button data-idea="${esc(t)}">${esc(t)}</button>`).join('');F.forEach(f=>$('f-'+f).value=x[f]);PF.forEach(f=>$('f-'+f).value=pj()[f]);$('del-p').hidden=x.pr.length<2;
+ const c=calc(x);$('sample').hidden=used(pj());$('undo').hidden=!undo;rows();upd()};
 const keep=(...ix)=>{undo=ix.map(i=>[i,JSON.stringify(S.m[i])])};
 
 /* veiksmai */
 $('map').insertAdjacentHTML('beforeend',M.map((a,i)=>`<button data-m="${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%">${a[2]}</button>`).join(''));
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;cur=+b.dataset.m;undo=null;$('saved-msg').textContent='';try{localStorage.setItem(KEY+'-cur',cur)}catch{}render();$('plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.l){m()[d.l][+d.i][d.k]=t.value;touch();upd()}
- else if(t.id.startsWith('f-')){m()[t.id.slice(2)]=t.value;touch();upd()}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.l){pj()[d.l][+d.i][d.k]=t.value;touch();upd()}
+ else if(t.id.startsWith('f-')){const f=t.id.slice(2);(PF.includes(f)?pj():m())[f]=t.value;touch();upd()}
  else if(t.id.startsWith('g-')){S.goal[t.id.slice(2)]=t.value;touch('goal');pick();prog()}});
-const check=id=>{const t=$('t-'+id),v=+t.dataset.v,a=signed(t.value);m().tries[id]=t.value;touch();if(a===v){steps();tips();split();prog();return}
+const check=id=>{const t=$('t-'+id),v=+t.dataset.v,a=signed(t.value);m().tries[id]=t.value;touch();if(a===v){tabs();steps();tips();split();prog();return}
  $('r-'+id).textContent=a===null?'Įrašyk skaičių.':a===-v&&v?'Skaičius geras, patikrink ženklą.':a<v?'Turėtų būti daugiau. Bandyk dar.':'Turėtų būti mažiau. Bandyk dar.'};
 $('steps').addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b)check(b.dataset.chk)});
 $('steps').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id.startsWith('t-'))check(e.target.id.slice(2))});
-$('own').onclick=()=>{own=!own;try{localStorage.setItem(KEY+'-own',own?1:0)}catch{}steps();tips();split()};
-$('ideas').onclick=e=>{const b=e.target.closest('[data-idea]');if(b){m().name=b.dataset.idea;touch();render()}};
-$('add-c').onclick=()=>{m().costs.push({n:'',a:''});touch();rows();$('c-n-'+(m().costs.length-1)).focus()};
-$('add-s').onclick=()=>{m().sales.push({n:'',q:'',p:''});touch();rows();$('s-n-'+(m().sales.length-1)).focus()};
-$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;keep(cur);const l=m()[b.dataset.del];l.splice(+b.dataset.i,1);if(!l.length)l.push(b.dataset.del==='costs'?{n:'',a:''}:{n:'',q:'',p:''});touch();render()});
-$('sample').onclick=()=>{keep(cur);Object.assign(m(),{name:'Pavyzdys: naminiai sausainiai',budget:'6',pcost:'4',pqty:'10',pprice:'0,80',costs:[{n:'Miltai ir sviestas',a:'2,40'},{n:'Šokoladas',a:'1,60'}],sales:[{n:'Sausainiai',q:'10',p:'0,80'}]});touch();render()};
+$('own').onclick=()=>{own=!own;try{localStorage.setItem(KEY+'-own',own?1:0)}catch{}tabs();steps();tips();split()};
+$('ideas').onclick=e=>{const b=e.target.closest('[data-idea]');if(b){const x=m(),i=x.pr.findIndex(p=>p.name===b.dataset.idea);if(i>=0)x.p=i;else{if(used(pj())){x.pr.push(proj());x.p=x.pr.length-1}pj().name=b.dataset.idea}touch();render()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=m();if('new'in b.dataset){x.pr.push(proj());x.p=x.pr.length-1}else x.p=+b.dataset.p;touch();render();if('new'in b.dataset)$('f-name').focus()};
+$('del-p').onclick=()=>{keep(cur);const x=m();x.pr.splice(x.p,1);x.p=Math.max(0,x.p-1);touch();render()};
+$('add-c').onclick=()=>{pj().costs.push({n:'',a:''});touch();rows();$('c-n-'+(pj().costs.length-1)).focus()};
+$('add-s').onclick=()=>{pj().sales.push({n:'',q:'',p:''});touch();rows();$('s-n-'+(pj().sales.length-1)).focus()};
+$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;keep(cur);const l=pj()[b.dataset.del];l.splice(+b.dataset.i,1);if(!l.length)l.push(b.dataset.del==='costs'?{n:'',a:''}:{n:'',q:'',p:''});touch();render()});
+$('sample').onclick=()=>{keep(cur);if(!m().budget)m().budget='6';Object.assign(pj(),{name:'Pavyzdys: naminiai sausainiai',pcost:'4',pqty:'10',pprice:'0,80',costs:[{n:'Miltai ir sviestas',a:'2,40'},{n:'Šokoladas',a:'1,60'}],sales:[{n:'Sausainiai',q:'10',p:'0,80'}]});touch();render()};
 $('clear').onclick=()=>{keep(cur);const t=m().t;S.m[cur]=blank();S.m[cur].t=t;touch();render()};
 $('undo').onclick=()=>{undo.forEach(([i,j])=>{const t=S.m[i].t;S.m[i]=JSON.parse(j);S.m[i].t=t;touch(i)});undo=null;render()};
 $('suggest').onclick=()=>{const p=calc(m()).profit;m().spend=inp(Math.floor(p*.4));m().save=inp(Math.floor(p*.3));touch();render()};
@@ -305,8 +319,8 @@ $('who-f').onsubmit=e=>{e.preventDefault();let n=$('w-name').value.trim();if(!n)
 const DEMO={who:{name:'Kristupas',gen:'Kristupo',voc:'Kristupai'},goal:{t:0,name:'Riedlentė',sum:'40',icon:'',img:''},m:[
 {name:'Parduoti išaugtus žaislus ir knygas',budget:'10',pcost:'2',pqty:'8',pprice:'1,50',costs:[{n:'Dėžutės ir lipdukai',a:'2'}],sales:[{n:'Knygos',q:'4',p:'1,50'},{n:'Žaislai',q:'3',p:'2'}],spend:'3',save:'5',good:'Knygas nupirko per dvi dienas.',next:'Nufotografuosiu dienos šviesoje.',done:true},
 {name:'Atvirukai Valentino dienai',budget:'12',pcost:'5',pqty:'10',pprice:'1,50',costs:[{n:'Kartonas',a:'3,20'},{n:'Blizgučiai',a:'1,80'}],sales:[{n:'Atvirukai',q:'12',p:'1,50'}],spend:'4',save:'6',good:'Pardaviau daugiau, nei planavau.',next:'Pradėsiu gaminti savaite anksčiau.',done:true},
-{name:'Mediniai ar popieriniai pakabukai',budget:'15',pcost:'7',pqty:'10',pprice:'2',costs:[{n:'Mediniai ruošiniai',a:'5'},{n:'Dažai',a:'2,50'}],sales:[{n:'Pakabukai',q:'6',p:'2'}]},{},{},{}]};
-const demo=()=>{S={who:{...DEMO.who},goal:cleanG(DEMO.goal),m:DEMO.m.map(x=>{const y=clean(x);if(calc(y).any)record(y);else{y.costs=[{n:'',a:''}];y.sales=[{n:'',q:'',p:''}]}return y})};cur=2};
+{budget:'15',pr:[{name:'Mediniai ar popieriniai pakabukai',pcost:'7',pqty:'10',pprice:'2',costs:[{n:'Mediniai ruošiniai',a:'5'},{n:'Dažai',a:'2,50'}],sales:[{n:'Pakabukai',q:'6',p:'2'}]},{name:'Mašinos plovimas',pcost:'3',pqty:'3',pprice:'4',costs:[{n:'Šampūnas ir kempinė',a:'3'}],sales:[{n:'Nuplautos mašinos',q:'2',p:'4'}]}]},{},{},{}]};
+const demo=()=>{S={who:{...DEMO.who},goal:cleanG(DEMO.goal),m:DEMO.m.map(x=>{const y=clean(x);if(calc(y).any)record(y);return y})};cur=2};
 $('fresh').onclick=()=>{const t=Date.now();S={m:M.map(()=>({...blank(),t})),goal:cleanG({t}),who:{name:'',gen:'',voc:''}};cur=0;undo=null;local();try{localStorage.setItem(KEY+'-own-plan','1');localStorage.setItem(KEY+'-cur','0')}catch{}$('demo').hidden=true;render();ask()};
 $('demo-back').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith(KEY)).forEach(k=>localStorage.removeItem(k))}catch{}demo();own=false;undo=null;$('demo').hidden=false;$('saved-msg').textContent='';render();scrollTo(0,0)};
 const start=d=>{demo();try{$('demo').hidden=localStorage.getItem(KEY+'-own-plan')==='1'}catch{}try{merge(JSON.parse(localStorage.getItem(KEY)));own=localStorage.getItem(KEY+'-own')==='1';const c=localStorage.getItem(KEY+'-cur');if(c!==null)cur=Math.min(5,Math.max(0,+c||0));}catch{}
